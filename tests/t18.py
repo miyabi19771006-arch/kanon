@@ -29,8 +29,9 @@ async def main():
         t(nav==['記録','一覧','集計'],'タブは3つ '+str(nav))
         await pg.evaluate("goto('p-rec')"); await pg.wait_for_timeout(300)
         md=await pg.evaluate("""()=>[...document.querySelectorAll('#p-rec .modes button')].filter(b=>b.offsetParent!==null).map(b=>b.textContent)""")
-        t(md==['出荷','販売','直販','経費'],'帯は4つ '+str(md))
-        t(await pg.evaluate("$('m-ship').getAttribute('aria-pressed')")=='true','出荷で開く')
+        t(await pg.evaluate("D.shipOn")==False,'新しい端末は出荷オフ')
+        t(md==['販売','直販','経費'],'帯は3つ（出荷なし） '+str(md))
+        t(await pg.evaluate("$('m-rec').getAttribute('aria-pressed')")=='true','販売で開く')
         await pg.evaluate("""()=>{D.ship.push({id:'s0',date:today(),crop:'小松菜',store:D.stores[0],qty:10,price:100});
           D.moves.push({id:'v0',date:today(),type:'sold',crop:'小松菜',store:D.stores[0],qty:10,price:100});
           D.work.push({id:'w0',date:today(),crop:'小松菜',task:'収穫',min:60,ppl:1});

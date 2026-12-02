@@ -21,6 +21,7 @@ with sync_playwright() as p:
     pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.on('console',lambda m: errs.append('console:'+m.text) if m.type=='error' else None)
     pg.goto(APP); pg.wait_for_timeout(900)
+    pg.evaluate("()=>{D.shipOn=true;save();applyFeat();refreshAll()}"); pg.wait_for_timeout(150)  # 出荷を使う前提
 
     print('--- 指摘された事例の再現 ---')
     pg.evaluate("""()=>{const t=today(),S=D.stores[0];

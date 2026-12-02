@@ -561,7 +561,8 @@
   .rtoff .rtn,.rtoff .rts{color:var(--ink-3)}
   #rtDow{gap:5px;flex-wrap:nowrap}
   .chip.dow{flex:1 1 0;min-width:0;max-width:64px;padding:10px 0;text-align:center}
-  body.no-adv .x-adv,body.no-plot .x-plot,body.no-gs .x-gs,.x-hide{display:none !important}
+  body.no-adv .x-adv,body.no-plot .x-plot,body.no-gs .x-gs,body.no-ship .x-ship,.x-hide{display:none !important}
+  body:not(.no-ship) .x-noship{display:none !important}
   /* スプレッドシートから取り込む。手袋でも押せるよう、行全体を押す場所にする */
   .gssec{display:flex;align-items:baseline;gap:8px;margin:18px 0 2px;padding-top:12px;border-top:2px solid var(--line)}
   .gssec:first-child{margin-top:8px}
@@ -696,9 +697,9 @@
     </span>
   </div>
   <div class="hd-figs">
-    <div><div class="fig-l">今日の出荷</div><div class="fig-v num" id="figToday">0<span class="y">円</span></div></div>
+    <div><div class="fig-l" id="figTodayL">今日の出荷</div><div class="fig-v num" id="figToday">0<span class="y">円</span></div></div>
     <div><div class="fig-l" id="figMonthL">今月</div><div class="fig-v sm num" id="figMonth">0<span class="y">円</span></div></div>
-    <div><div class="fig-l">棚に残り</div><div class="fig-v sm num" id="figYear">0<span class="y">円</span></div></div>
+    <div><div class="fig-l" id="figYearL">棚に残り</div><div class="fig-v sm num" id="figYear">0<span class="y">円</span></div></div>
   </div>
   <div class="pend" id="figPend" style="display:none"></div>
 </header>
@@ -744,7 +745,7 @@
 <section class="panel" id="p-rec">
   <div class="modes">
     <button id="m-work" aria-pressed="true" class="x-adv">作業</button>
-    <button id="m-ship" aria-pressed="false">出荷</button>
+    <button id="m-ship" aria-pressed="false" class="x-ship">出荷</button>
     <button id="m-rec" aria-pressed="false">販売</button>
     <button id="m-dir" aria-pressed="false">直販</button>
     <button id="m-exp" aria-pressed="false">経費</button>
@@ -916,7 +917,7 @@
 
   <div id="listWrap">
   <div class="seg" id="lSeg">
-    <button data-k="ship" aria-pressed="true">出荷</button>
+    <button data-k="ship" aria-pressed="true" class="x-ship">出荷</button>
     <button data-k="moves" aria-pressed="false">販売・回収</button>
     <button data-k="exp" aria-pressed="false">経費</button>
     <button data-k="fert" aria-pressed="false" class="x-adv">液肥</button>
@@ -961,8 +962,8 @@
     </div>
     <p class="note">手数料は売上から自動で差し引かれ、経費（荷造運賃手数料）に計上されます。空欄なら15%として扱います。</p>
   </div>
-  <h2>記録の点検</h2>
-  <div class="card">
+  <h2 class="x-ship">記録の点検</h2>
+  <div class="card x-ship">
     <div id="auditBox"></div>
     <p class="note">出荷した数より多く売れている組み合わせを探します。
       確定申告の前に一度見ておくと安心です。</p>
@@ -986,8 +987,15 @@
       <span>作型と予定を使う</span>
       <button class="mini" id="plotTog" type="button">オフ</button>
     </div>
-    <p class="note">オフにすると、お金まわり（出荷・販売・直販・経費）だけの画面になります。
+    <p class="note">オフにすると、お金まわり（販売・直販・経費）だけの画面になります。
       記録はどちらでも残るので、あとからオンに戻せば元どおり出てきます。</p>
+    <div class="fee-row" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+      <span>出荷と棚の在庫を記録する</span>
+      <button class="mini" id="shipTog" type="button">オフ</button>
+    </div>
+    <p class="note">オフのときは、売れた数と単価をそのまま入れます。売上メールとスプレッドシートの取り込みも、
+      棚の在庫を見ずに入れます。販売率と棚残は出ません。
+      オンにすると、出荷した数から売れた数・回収を引いて棚の在庫を数えます。出荷の記録はどちらでも消えません。</p>
     <div class="fee-row" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
       <span>スプレッドシートから取り込む</span>
       <button class="mini" id="gsTog" type="button">オフ</button>
@@ -1025,7 +1033,7 @@
 
   <h2>データ</h2>
   <div class="card">
-    <button class="mini" id="expShip">出荷CSV</button>
+    <button class="mini x-ship" id="expShip">出荷CSV</button>
     <button class="mini" id="expMoves">販売・回収CSV</button>
     <button class="mini" id="expExp">経費CSV</button>
     <button class="mini x-adv" id="expFert">液肥CSV</button>
@@ -1287,7 +1295,7 @@
   </div>
 
   <div id="e-moves" style="display:none">
-    <div class="fld"><span class="lb">種類</span>
+    <div class="fld x-ship"><span class="lb">種類</span>
       <div class="chips" id="eType">
         <button type="button" class="chip" data-ty="sold">売れた</button>
         <button type="button" class="chip" data-ty="back">回収</button>
@@ -1529,7 +1537,7 @@ const DEF={
   crops:['ベビーリーフ','シュンギク','小松菜','チンゲンサイ','リーフレタス','玉レタス','キャベツ','ハクサイ','スティックセニョール','トウモロコシ','トウモロコシ 秋どり','共通'],
   stores:['道の駅おおさと','元気くん市場仙台南店','おてんとさん 大和店','おてんとさん 富谷店','おてんとさん 利府店','万葉おおひら館','JAグリーン'],
   tasks:['収穫','調製・袋詰め','配達','播種','定植','防除','管理'],
-  ship:[],moves:[],exp:[],work:[],spray:[],fert:[],harv:[],plots:[],routines:[],rlog:{},tpl:{},lastPrice:{},fees:{},feeDefault:15,bands:{late:1,today:1,week:1,month:0,later:0}
+  ship:[],moves:[],exp:[],work:[],spray:[],fert:[],harv:[],plots:[],routines:[],rlog:{},tpl:{},lastPrice:{},fees:{},feeDefault:15,shipOn:false,bands:{late:1,today:1,week:1,month:0,later:0}
 };
 let D=null;
 let saveFailed=false;
@@ -1738,13 +1746,14 @@ watchZoom();
 function applyFeat(){
   document.body.classList.toggle('no-adv',!D.adv);
   document.body.classList.toggle('no-plot',!D.plotOn);
+  document.body.classList.toggle('no-ship',!D.shipOn);
   const set=(id,on)=>{const b=$(id);if(!b)return;
     b.textContent=on?'オン':'オフ';
     b.setAttribute('aria-pressed',String(!!on));
     b.style.background=on?'var(--green)':'';
     b.style.color=on?'var(--paper)':'';
     b.style.borderColor=on?'var(--green)':'';};
-  set('advTog',D.adv);set('plotTog',D.plotOn);
+  set('advTog',D.adv);set('plotTog',D.plotOn);set('shipTog',D.shipOn);
   // スプレッドシートの取り込みは、記録（D）ではなくこの端末の設定で決める
   const gs=gsOn();
   document.body.classList.toggle('no-gs',!gs);
@@ -1755,7 +1764,11 @@ function applyFeat(){
   if(cur&&!D.plotOn&&(cur.id==='p-plan'||cur.id==='p-plot'))goto('p-rec');
   if(!D.adv){
     const w=$('m-work');
-    if(w&&w.getAttribute('aria-pressed')==='true')mode('m-ship');
+    if(w&&w.getAttribute('aria-pressed')==='true')mode(D.shipOn?'m-ship':'m-rec');
+  }
+  if(!D.shipOn){
+    const sb=$('m-ship');
+    if(sb&&sb.getAttribute('aria-pressed')==='true')mode('m-rec');
   }
 }
 // 出荷画面の「済」表示と案内だけを作り直す。入力中の数量には触らない
@@ -2016,13 +2029,13 @@ function renderAM(){
   h+=row('am-today',a.due.length,'件','今日やること',
     a.due.length?a.due.slice(0,3).map(x=>esc(x.label)+' '+esc(x.name)).join('、')
       +(a.due.length>3?' ほか':''):'予定はありません');
-  h+=row('am-ship',a.shipQty,'点','今日の出荷予定',
+  if(D.shipOn)h+=row('am-ship',a.shipQty,'点','今日の出荷予定',
     a.shipQty?(a.stores.map(esc).join('、')):'登録はありません');
 
   const notes=[];
   if(a.spray.length)notes.push('今日は防除の予定です。薬剤名と希釈倍率も一緒に記録しておくと、そのまま防除日誌になります。');
   if(a.late.length>=5)notes.push('遅れが'+a.late.length+'件あります。作型タブの「未完了をまとめてずらす」で日付をまとめて直せます。');
-  const pq=pendingShip().reduce((s2,r)=>s2+r.qty,0);
+  const pq=D.shipOn?pendingShip().reduce((s2,r)=>s2+r.qty,0):0;
   if(pq)notes.push('この先の出荷予定が'+pq+'点あります。');
   if(notes.length)h+='<div class="am-note">'+notes.join('<br>')+'</div>';
 
@@ -2032,7 +2045,7 @@ function maybeShowAM(){
   const t=today();
   if(D.lastOpen===t)return;          // 今日はもう出した
   D.lastOpen=t;save();
-  if(!D.plots.length&&!D.ship.length)return;  // 何もなければ出さない
+  if(!D.plots.length&&!(D.shipOn&&D.ship.length))return;  // 何もなければ出さない
   if(D.amOff)return;
   renderAM();
   $('sheetAM').classList.add('on');
@@ -2148,11 +2161,16 @@ function setPlotView(v){
 /* ================= ヘッダー ================= */
 function renderHead(){
   const t=today(), ym=t.slice(0,7);
-  $('figToday').innerHTML=yen(D.ship.filter(r=>r.date===t).reduce((s,r)=>s+r.qty*r.price,0))+'<span class="y">円</span>';
+  // 出荷を使わないときは、今日・今月・今年の売上を並べる
+  $('figTodayL').textContent=D.shipOn?'今日の出荷':'今日の売上';
+  $('figYearL').textContent=D.shipOn?'棚に残り':t.slice(0,4)+'年の売上';
+  $('figToday').innerHTML=yen(D.shipOn
+    ? D.ship.filter(r=>r.date===t).reduce((s,r)=>s+r.qty*r.price,0)
+    : soldTotal(r=>r.date===t))+'<span class="y">円</span>';
   $('figMonth').innerHTML=yen(soldTotal(r=>r.date.slice(0,7)===ym))+'<span class="y">円</span>';
-  const pend=pendingShip();
+  const pend=D.shipOn?pendingShip():[];
   const pq=pend.reduce((a,r)=>a+r.qty,0);
-  $('figYear').innerHTML=yen(shelfValue())+'<span class="y">円</span>';
+  $('figYear').innerHTML=yen(D.shipOn?shelfValue():soldTotal(r=>r.date.slice(0,4)===t.slice(0,4)))+'<span class="y">円</span>';
   const pe=$('figPend');
   if(pe){
     if(pq){
@@ -2426,10 +2444,10 @@ let lShow=60;
 const ADVKIND=['work','harv','spray','fert'];
 function renderList(){
   const box=$('lBody');
-  if(!D.adv&&ADVKIND.includes(lKind)){     // 隠した種類を開いていたら出荷に戻す
-    lKind='ship';
+  if((!D.adv&&ADVKIND.includes(lKind))||(!D.shipOn&&lKind==='ship')){   // 隠した種類を開いていたら戻す
+    lKind=D.shipOn?'ship':'moves';
     document.querySelectorAll('#lSeg button').forEach(b=>
-      b.setAttribute('aria-pressed',String(b.dataset.k==='ship')));
+      b.setAttribute('aria-pressed',String(b.dataset.k===lKind)));
   }
   const all=[...D[lKind]].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
   const hidden=D.adv?0:ADVKIND.reduce((a,k)=>a+((D[k]||[]).length),0);
@@ -2531,7 +2549,7 @@ const CKIND=[
   {k:'work', c:'t-work', l:'作業', adv:1},
   {k:'spray',c:'t-spray',l:'防除', adv:1},
   {k:'harv', c:'t-harv', l:'収穫', adv:1},
-  {k:'ship', c:'t-ship', l:'出荷'},
+  {k:'ship', c:'t-ship', l:'出荷', ship:1},
   {k:'sold', c:'t-sold', l:'販売'},
   {k:'fert', c:'t-fert', l:'液肥', adv:1},
   {k:'exp',  c:'t-exp',  l:'経費'}
@@ -2563,7 +2581,7 @@ function renderCal(){
     const iso=y+'-'+pad2(m)+'-'+pad2(dd);
     const ev=dayEvents(iso);
     let dots='';
-    CKIND.forEach(o=>{if(o.adv&&!D.adv)return;if(ev[o.k].length)dots+='<span class="cdot '+o.c+'"></span>'});
+    CKIND.forEach(o=>{if(o.adv&&!D.adv)return;if(o.ship&&!D.shipOn)return;if(ev[o.k].length)dots+='<span class="cdot '+o.c+'"></span>'});
     h+='<div class="cell'+(iso===today()?' today':'')+(iso===calSel?' sel':'')+'" data-cal="'+iso+'">'
       +'<span class="d">'+dd+'</span><span class="dots">'+dots+'</span></div>';
   }
@@ -2592,7 +2610,7 @@ function renderCalDay(){
     (r.dil?r.dil+'倍':'')+(r.dose?' ・ '+esc(r.dose):'')+(r.target?' ・ '+esc(r.target):''),'spray',r.id));
   if(D.adv)ev.harv.forEach(r=>add('t-harv','収穫',esc(r.crop)+' 収穫 '+r.got,
     '出荷 '+r.ok+' ・ 規格外 '+r.ng+(r.got?'（'+Math.round(r.ng/r.got*100)+'%）':''),'harv',r.id));
-  ev.ship.forEach(r=>add('t-ship','出荷',esc(r.crop)+' '+r.qty+'点',esc(r.store)+' ・ 単価 '+r.price+'円','ship',r.id));
+  if(D.shipOn)ev.ship.forEach(r=>add('t-ship','出荷',esc(r.crop)+' '+r.qty+'点',esc(r.store)+' ・ 単価 '+r.price+'円','ship',r.id));
   ev.sold.forEach(r=>add(r.store===DIRECT?'t-dir':'t-sold',
     r.store===DIRECT?'直販':(r.type==='sold'?'販売':'回収'),
     esc(r.crop)+' '+r.qty+'点'+(r.type==='sold'?' ・ '+yen(r.qty*r.price)+'円':''),
@@ -2608,6 +2626,123 @@ function setListView(v){
   $('calWrap').style.display=(v==='cal')?'block':'none';
   $('listWrap').style.display=(v==='cal')?'none':'block';
   if(v==='cal'){if(!calSel)calSel=today();renderCal()}
+}
+
+/* ============ 販売（出荷を使わないとき） ============
+   棚を数えず、店・品目・売れた数・単価をそのまま入れる。直販と同じ考え方。
+   単価は手数料を引く前（総額）。手数料は店の率で荷造運賃手数料に自動で入る */
+function rsDate(){return ($('rcDate')&&$('rcDate').value)||today()}
+// その店・その品目で最後に入れた単価。なければ品目の前回の単価
+function rsLastPrice(crop,store){
+  const l=D.moves.filter(r=>r.type==='sold'&&r.crop===crop&&r.store===store);
+  if(l.length)return l[l.length-1].price;
+  return D.lastPrice[crop]||0;
+}
+function renderSaleStores(){
+  const box=$('rcStore');if(!box)return;
+  if(!D.stores.length){box.innerHTML='<p class="note">設定タブで店舗を登録してください。</p>';return}
+  // 店を選んでいなければ、最後に売上を入れた店にしておく
+  if(!rcStore||!D.stores.includes(rcStore)){
+    const last=D.moves.filter(r=>r.type==='sold'&&D.stores.includes(r.store)).slice(-1)[0];
+    rcStore=last?last.store:D.stores[0];
+  }
+  const d=rsDate();
+  const qOf=st=>D.moves.filter(r=>r.type==='sold'&&r.store===st&&r.date===d).reduce((a,r)=>a+r.qty,0);
+  box.innerHTML='';
+  D.stores.forEach(v=>{
+    const b=document.createElement('button');
+    b.type='button';b.className='chip';
+    const q=qOf(v);
+    b.innerHTML=esc(v)+(q?' <b class="cq">'+q+'</b>':'');
+    b.setAttribute('aria-pressed',String(rcStore===v));
+    b.onclick=()=>{
+      rcStore=v;
+      renderSaleForm({repr:true});
+    };
+    box.appendChild(b);
+  });
+}
+function updRsTot(){
+  const el=$('rsTot');if(!el)return;
+  const q=Math.max(0,+$('rsQty').value||0), p2=Math.max(0,+$('rsPrice').value||0);
+  if(!(q&&p2)){el.textContent='売れた数と単価を入れてください';el.className='tot none';return}
+  const fr=feeRate(rcStore);
+  const fee=Math.round(q*p2*fr/100);
+  el.textContent=q+'点 × '+p2+'円 ＝ '+yen(q*p2)+'円'+(fr?'（手数料 '+fr+'% 約'+yen(fee)+'円）':'');
+  el.className='tot';
+}
+// その日・その店の売上（押すと直せる）
+function renderRsDay(){
+  const box=$('rsDay');if(!box)return;
+  const d=rsDate();
+  const rows=D.moves.filter(r=>r.type==='sold'&&r.store===rcStore&&r.date===d);
+  if(!rows.length){box.innerHTML='';return}
+  const q=rows.reduce((a,r)=>a+r.qty,0), amt=rows.reduce((a,r)=>a+r.qty*r.price,0);
+  let h='<div class="tsbox"><div class="tshead">'+(d===today()?'今日':md(d))+'の'+esc(rcStore)
+    +' <b class="num">'+q+'点 ・ '+yen(amt)+'円</b></div><div class="tslist">';
+  rows.slice().reverse().forEach(r=>{
+    h+='<div class="tsrow tap" data-edit="moves:'+esc(r.id)+'"><span>'+esc(r.crop)+'</span>'
+      +'<span class="num">'+r.qty+'点 × '+yen(r.price)+'円 ・ '+yen(r.qty*r.price)+'円</span></div>';
+  });
+  box.innerHTML=h+'</div></div>';
+}
+function renderSaleForm(opt){
+  const box=$('rcBody');if(!box)return;
+  // 入れかけの数と単価は、作り直しても残す
+  const oq=$('rsQty')?$('rsQty').value:'1', op=$('rsPrice')?$('rsPrice').value:'';
+  renderSaleStores();
+  if(!D.stores.length){box.innerHTML='';return}
+  const crops=D.crops.filter(c=>c!=='共通');
+  if(sel.rscrop&&!crops.includes(sel.rscrop))sel.rscrop=null;
+  box.innerHTML='<p class="errbar" id="errRs"></p>'
+    +'<div class="fld" id="fldRsCrop"><span class="lb">品目</span><div class="chips" id="rsCrop"></div></div>'
+    +'<div class="row2">'
+      +'<div class="fld"><span class="lb">売れた数</span>'
+        +'<div class="step tight"><button type="button" data-t="rsQty" data-d="-1">−</button>'
+        +'<input type="number" id="rsQty" class="num" inputmode="numeric" min="0" value="'+esc(oq)+'">'
+        +'<button type="button" data-t="rsQty" data-d="1">＋</button></div></div>'
+      +'<div class="fld"><span class="lb">単価（円）</span>'
+        +'<div class="step tight"><button type="button" data-t="rsPrice" data-d="-10">−</button>'
+        +'<input type="number" id="rsPrice" class="num" inputmode="numeric" min="0" value="'+esc(op)+'">'
+        +'<button type="button" data-t="rsPrice" data-d="10">＋</button></div></div>'
+    +'</div>'
+    +'<p class="tot none" id="rsTot"></p>'
+    +'<button class="save stick" id="rsSave" type="button">売上を記録</button>'
+    +'<div id="rsDay"></div>'
+    +'<p class="note">単価は手数料を引く前の値段です。手数料は店の率で、経費の荷造運賃手数料に自動で入ります。'
+    +'売上メールやスプレッドシートから取り込めば、ここで入れなくても済みます。</p>';
+  chips($('rsCrop'),crops,'rscrop',c=>{
+    const p=rsLastPrice(c,rcStore);if(p)$('rsPrice').value=p;updRsTot();
+  });
+  // 店を変えたら、その店の単価に入れ直す
+  if(opt&&opt.repr&&sel.rscrop){const p=rsLastPrice(sel.rscrop,rcStore);if(p)$('rsPrice').value=p}
+  if(sel.rscrop&&!(+$('rsPrice').value)){const p=rsLastPrice(sel.rscrop,rcStore);if(p)$('rsPrice').value=p}
+  ['rsQty','rsPrice'].forEach(id=>{
+    const el=$(id);
+    el.addEventListener('input',updRsTot);el.addEventListener('change',updRsTot);
+    el.addEventListener('focus',()=>{try{el.select()}catch(e){}});
+  });
+  $('rsSave').addEventListener('click',rsSave);
+  updRsTot();renderRsDay();
+}
+function rsSave(){
+  clearBad($('rcBody'));
+  const qty=Math.max(0,Math.floor(+$('rsQty').value||0)), price=Math.max(0,+$('rsPrice').value||0);
+  if(!flagBad([
+    {ok:!!rcStore,   el:'fldRsCrop', msg:'店舗'},
+    {ok:!!sel.rscrop,el:'fldRsCrop', msg:'品目'},
+    {ok:qty>0,       el:'rsQty',     msg:'売れた数'},
+    {ok:price>0,     el:'rsPrice',   msg:'単価'}
+  ],'errRs'))return;
+  const d=rsDate();
+  const rec={id:uid(),date:d,type:'sold',crop:sel.rscrop,store:rcStore,qty,price};
+  D.moves.push(rec);markAdd([{arr:'moves',id:rec.id}]);
+  D.lastPrice[sel.rscrop]=price;
+  save();
+  const crop=sel.rscrop;
+  $('rsQty').value='1';
+  refreshAll();buzz(25);
+  toast(rcStore+' '+crop+' '+qty+'点 '+yen(qty*price)+'円',true);
 }
 
 /* ============ 台帳：棚の在庫はここだけが答えを出す ============ */
@@ -2680,6 +2815,7 @@ function shelfValue(){
 let rcStore=null, rcShowNone=false;
 function renderStoreChips(){
   const box=$('rcStore');if(!box)return;
+  if(!D.shipOn){renderSaleStores();return}
   const m=shelfMap($('rcDate')&&$('rcDate').value||today());
   const list=D.stores.length?D.stores:[];
   if(!list.length){box.innerHTML='<p class="note">設定タブで店舗を登録してください。</p>';return}
@@ -2782,6 +2918,7 @@ function shCard(c,q,store,asOf){
 }
 function renderRecover(){
   const box=$('rcBody');if(!box)return;
+  if(!D.shipOn){renderSaleForm();return}
   renderStoreChips();
   const d=$('rcDate').value||today();
   const map=shelfMap(d);
@@ -3274,10 +3411,10 @@ function simpBuild(parsed){
       if(r)r.over=seen[k];
     }
   });
-  // 棚に足りるか
+  // 棚に足りるか（出荷を使わないときは見ない）
   const used={};
   rows.forEach(r=>{
-    if(r.skip)return;
+    if(r.skip||!D.shipOn)return;
     const k=r.store+'\u0001'+r.crop;
     const st=stockOf(r.store,r.crop,r.date);
     const left=st.q-(used[k]||0);
@@ -3903,6 +4040,7 @@ async function offerDraft(){
   let d=null;
   try{d=JSON.parse(localStorage.getItem(DKEY)||'null')}catch(e){}
   if(!d||!d.crop||!d.qty)return false;
+  if(!D.shipOn)return false;           // 出荷を使っていないときは聞かない（下書きは残す）
   // 当日ぶんだけ。古い下書きは黙って捨てる
   if(d.date!==today()){clearDraft();return false}
   const n=Object.keys(d.qty).length;
@@ -4301,7 +4439,7 @@ async function saveEdit(){
     ],'errEdit'))return;
     r.crop=esel.crop;r.chem=c;r.dil=$('eDil').value.trim();r.target=$('eTarget').value.trim();
   }
-  if(edit.kind==='ship'||edit.kind==='moves'){
+  if(D.shipOn&&(edit.kind==='ship'||edit.kind==='moves')){
     const after=auditShelf();
     const afterN=after.reduce((a,x)=>a+x.over,0);
     if(afterN>beforeN){
@@ -4325,7 +4463,7 @@ async function delEdit(){
   const gone=D[e2.kind].find(x=>x.id===e2.id);
   D[e2.kind]=D[e2.kind].filter(x=>x.id!==e2.id);
   // 出荷を消すと、すでに売れた記録のつじつまが合わなくなることがある
-  if(e2.kind==='ship'){
+  if(D.shipOn&&e2.kind==='ship'){
     const bad=auditShelf()[0];
     if(bad&&bad.over>0){
       const go=await ask('このまま消すとつじつまが合いません',
@@ -4390,7 +4528,8 @@ function rangeLabel(){
   return (uFrom===uTo&&uFrom)?f:(f+' 〜 '+t);
 }
 function renderSum(){
-  const sh=D.ship.filter(r=>inRange(r.date));
+  // 出荷を使わないときは、持込・回収・棚残・販売率を出さない
+  const sh=D.shipOn?D.ship.filter(r=>inRange(r.date)):[];
   const mv=D.moves.filter(r=>inRange(r.date));
   const wk=D.work.filter(r=>inRange(r.date));
   if(!sh.length&&!mv.length&&!wk.length&&!D.exp.filter(r=>inRange(r.date)).length){
@@ -4433,7 +4572,7 @@ function renderSum(){
     <div><div class="fig-l" style="color:var(--ink-3)">売上</div><div class="fig-v num">${yen(total)}<span class="y">円</span></div></div>
     <div class="x-adv"><div class="fig-l" style="color:var(--ink-3)">作業</div><div class="fig-v sm num">${(tmin/60).toFixed(1)}<span class="y">時間</span></div></div>
     <div class="x-adv"><div class="fig-l" style="color:var(--ink-3)">時給</div><div class="fig-v sm num" style="color:${tmin&&profit<0?'var(--red)':''}">${tmin?yen(Math.round(profit/(tmin/60))):'—'}<span class="y">円</span></div></div>
-  </div><p class="note">売上は「売れた」と記録した分だけを数えています。出荷しただけの分は入りません。</p>
+  </div><p class="note x-ship">売上は「売れた」と記録した分だけを数えています。出荷しただけの分は入りません。</p>
   <p class="note x-adv">時給は<b>差引 ÷ 延べ作業時間</b>です。手数料も資材費も引いたあとの、手取りの時間あたりです。${tmin?'売上だけで割ると '+yen(Math.round(total/(tmin/60)))+'円 になります。':''}</p></div>`;
 
   const cr=Object.entries(bc).filter(([k,v])=>v.amt>0||v.min>0||v.ship>0).sort((a,b)=>b[1].amt-a[1].amt);
@@ -4471,13 +4610,13 @@ function renderSum(){
     D.harv.filter(r=>inRange(r.date)).forEach(r=>{
       (hv[r.crop]??={got:0,ok:0});hv[r.crop].got+=r.got;hv[r.crop].ok+=r.ok;
     });
-    h+='<table style="margin-top:10px"><tr><th>品目</th><th>出荷</th><th>売れた</th><th>回収</th>'
-      +(D.adv?'<th>規格外</th>':'')+'</tr>';
+    h+='<table style="margin-top:10px"><tr><th>品目</th>'+(D.shipOn?'<th>出荷</th>':'')+'<th>売れた</th>'
+      +(D.shipOn?'<th>回収</th>':'')+(D.adv?'<th>規格外</th>':'')+'</tr>';
     cr.forEach(([k,v])=>{
       const g=hv[k];
       const rt=g&&g.got?Math.round((g.got-g.ok)/g.got*100):null;
-      h+=`<tr><td>${esc(k)}</td><td class="num">${v.ship}</td><td class="num">${v.sold}</td>
-      <td class="num" style="color:${v.back?'var(--red)':'var(--ink-3)'}">${v.back}</td>`
+      h+=`<tr><td>${esc(k)}</td>`+(D.shipOn?`<td class="num">${v.ship}</td>`:'')+`<td class="num">${v.sold}</td>`
+      +(D.shipOn?`<td class="num" style="color:${v.back?'var(--red)':'var(--ink-3)'}">${v.back}</td>`:'')
       +(D.adv?`<td class="num hi" style="color:${rt==null?'var(--ink-3)':(rt>=25?'var(--red)':'var(--ink)')}">${rt==null?'—':rt+'%'}</td>`:'')
       +`</tr>`;
     });
@@ -4523,7 +4662,7 @@ function renderSum(){
       // 販売率は「持ち込んだ数のうち、いくつ売れたか」。棚に残っている分も分母に入れる
       const rate=(!direct&&v.ship)?v.sold/v.ship*100:null;
       const rest=v.ship-v.sold-v.back;
-      const sub=direct
+      const sub=(direct||!D.shipOn)
         ? ('売れた '+v.sold+'点')
         : ('持込 '+v.ship+'点 ・ 売れた '+v.sold+'点 ・ 回収 '+v.back+'点'
           +(rest?' ・ 棚残 '+rest+'点':'')
@@ -4532,9 +4671,11 @@ function renderSum(){
         <div class="bar"><span style="width:${Math.max(v.amt/mx2*100,1)}%"></span></div>
         <div class="it-sub num">${sub}</div></div>`;
     });
-    h+='<p class="note">販売率は<b>売れた ÷ 持込</b>です。棚に残っている分も分母に入るので、'
+    if(D.shipOn)h+='<p class="note">販売率は<b>売れた ÷ 持込</b>です。棚に残っている分も分母に入るので、'
       +'回収をまだ入れていない期間は低めに出ます。低い店は、持ち込む数量か品目を変える判断材料になります。'
-      +'直販は棚を通さないので持込と販売率は出しません。手数料がかからないぶん、同じ単価でも手取りが多くなります。</p></div>';
+      +'直販は棚を通さないので持込と販売率は出しません。手数料がかからないぶん、同じ単価でも手取りが多くなります。</p>';
+    else h+='<p class="note">直販は販売手数料がかからないぶん、同じ単価でも手取りが多くなります。</p>';
+    h+='</div>';
   }
 
   const ec=Object.entries(exCat).filter(([k,v])=>v>0).sort((a,b)=>b[1]-a[1]);
@@ -4612,6 +4753,12 @@ function migrate(){
   if(D.seed<6){
     (D.exp||[]).forEach(r=>{if(r.cat==='土地改良区費')r.cat='土地改良費'});
     D.seed=6;
+  }
+  // 出荷（棚の在庫）は既定でオフ。売上は売れた数をそのまま入れる（2026-12-02 本人の判断）。
+  // 出荷の記録は消さない。設定でオンに戻せば元どおり出てくる
+  if(D.seed<7){
+    if(D.shipOn===undefined)D.shipOn=false;
+    D.seed=7;
   }
   save();
 }
@@ -4989,6 +5136,7 @@ document.addEventListener('click',async e=>{
     if(st.dataset.t==='shGot'||st.dataset.t==='shNg')updSHTot();
     if(st.dataset.t==='hGot'||st.dataset.t==='hNg')updHTot();
     if(st.dataset.t==='dQty'||st.dataset.t==='dPrice')updDTot();
+    if(st.dataset.t==='rsQty'||st.dataset.t==='rsPrice')updRsTot();
     if(st.dataset.t==='pArea')updPArea();
     if(st.dataset.t==='wTank'){updDose('');D.tank=+f.value||0;save()}
     if(st.dataset.t==='shTank'){updDose('sh');D.tank=+f.value||0;save()}
@@ -5456,6 +5604,9 @@ $('advTog').onclick=()=>{D.adv=!D.adv;save();applyFeat();renderSum();
   toast(D.adv?'作業・収穫・防除を使います':'お金まわりだけにしました')};
 $('plotTog').onclick=()=>{D.plotOn=!D.plotOn;save();applyFeat();renderSum();
   toast(D.plotOn?'作型と予定を使います':'作型と予定を隠しました')};
+$('shipTog').onclick=()=>{D.shipOn=!D.shipOn;save();applyFeat();refreshAll();
+  if($('calBody'))renderCal();
+  toast(D.shipOn?'出荷と棚の在庫を記録します':'出荷をやめて、売れた数をそのまま入れます')};
 $('rtAdd').onclick=()=>openRtSheet(null);
 $('rtCancel').onclick=closeRtSheet;
 $('sheetRt').onclick=e=>{if(e.target.id==='sheetRt')closeRtSheet()};

@@ -29,6 +29,7 @@ async def main():
         pg.on('pageerror',lambda e:errs.append('PAGE '+str(e)))
         pg.on('console',lambda m:errs.append('CON '+m.text) if m.type=='error' else None)
         await pg.goto(APPURL); await pg.wait_for_timeout(500)
+        await pg.evaluate("()=>{D.shipOn=true;save();applyFeat();refreshAll()}"); await pg.wait_for_timeout(150)  # 出荷を使う前提
         await openShip(pg)
         t(await pg.is_visible('#f-ship'),'出荷フォームが開く')
         rows=await pg.query_selector_all('.bsrow')

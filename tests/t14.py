@@ -41,6 +41,7 @@ async def main():
         pg.on('pageerror',lambda e:errs.append(str(e)))
         pg.on('console',lambda m:errs.append('CON '+m.text) if m.type=='error' else None)
         await pg.goto(APPURL); await pg.wait_for_timeout(700)
+        await pg.evaluate("()=>{D.shipOn=true;save();applyFeat();refreshAll()}"); await pg.wait_for_timeout(150)  # 出荷を使う前提
         await pg.evaluate("""()=>{
           if(!D.crops.includes('トウモロコシ'))D.crops.push('トウモロコシ');
           D.ship=[{id:'s1',date:'2026-11-24',crop:'ベビーリーフ',store:'道の駅おおさと',qty:40,price:150},

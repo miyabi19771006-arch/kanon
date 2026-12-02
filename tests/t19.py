@@ -18,6 +18,7 @@ async def main():
         pg=await (await b.new_context(viewport={'width':390,'height':844})).new_page()
         pg.on('pageerror',lambda e:errs.append(str(e)))
         await pg.goto(APPURL); await pg.wait_for_timeout(800)
+        await pg.evaluate("()=>{D.shipOn=true;save();applyFeat();refreshAll()}"); await pg.wait_for_timeout(150)  # 出荷を使う前提
         sts=await pg.evaluate("D.stores")
         await pg.evaluate("goto('p-rec')"); await pg.wait_for_timeout(200)
         await pg.click('#m-ship'); await pg.wait_for_timeout(300)

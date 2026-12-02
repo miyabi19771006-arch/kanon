@@ -46,6 +46,7 @@ async def main():
         pg.on('pageerror',lambda e:errs.append('PAGE '+str(e)))
         pg.on('console',lambda m:errs.append('CON '+m.text) if m.type=='error' else None)
         await pg.goto(APPURL); await pg.wait_for_timeout(600)
+        await pg.evaluate("()=>{D.shipOn=true;save();applyFeat();refreshAll()}"); await pg.wait_for_timeout(150)  # 出荷を使う前提
 
         # 棚に在庫を作る（小松菜・水菜・レタスを道の駅おおさとへ）
         await pg.evaluate("""()=>{

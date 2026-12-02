@@ -30,6 +30,7 @@ async def main():
         pg.on('pageerror',lambda e:errs.append(str(e)))
         pg.on('console',lambda m:errs.append('CON '+m.text) if m.type=='error' else None)
         await pg.goto(APPURL); await pg.wait_for_timeout(800)
+        await pg.evaluate("()=>{D.shipOn=true;save();applyFeat()}")  # 出荷を使う前提（作業の切り替えを見るテスト）
         await pg.evaluate(SEED); await pg.wait_for_timeout(200)
 
         # ① オフのとき 一覧の種類は3つだけ
