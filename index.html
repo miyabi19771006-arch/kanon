@@ -873,6 +873,10 @@
      （iPhoneでは、画面が短いときに下のタブが少し浮くことがある） */
   nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:240px;
     background:var(--cardbg);pointer-events:none}
+  /* 中身が短い画面（一覧など）でも、ほかの画面と同じく少しスクロールできる長さにする。
+     iPhoneのホーム画面アプリでは、スクロールしない画面だけ下のタブが浮くため */
+  main{min-height:calc(100vh + 2px)}
+  @supports (height:100lvh){main{min-height:calc(100lvh + 2px)}}
 </style>
 </head>
 <body class="no-gs">
