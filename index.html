@@ -869,6 +869,10 @@
   @media (prefers-color-scheme:dark){html:not([data-theme="light"]) nav button[aria-pressed="true"]{background:var(--tc)}}
   html[data-theme="dark"] .save.alt{color:var(--v-carrot);border-color:var(--v-carrot)}
   @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .save.alt{color:var(--v-carrot);border-color:var(--v-carrot)}}
+  /* 下のタブの下にすき間が見えないように、タブの色を画面の下まで伸ばす
+     （iPhoneでは、画面が短いときに下のタブが少し浮くことがある） */
+  nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:240px;
+    background:var(--cardbg);pointer-events:none}
 </style>
 </head>
 <body class="no-gs">
