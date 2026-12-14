@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="kanon">
 <meta name="application-name" content="kanon">
-<meta name="theme-color" content="#15241D">
+<meta name="theme-color" content="#1f3d2b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="出荷・売上・作業・経費をひとつにまとめる、個人農家のための記録アプリ">
@@ -684,6 +684,191 @@
   .quick{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
   .quick button{flex:1;min-width:64px;border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:10px 4px;font-size:.85rem;font-weight:600}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  /* ==== 見た目：ダッシュボードとそろえた緑とクリームの配色（ここから下は見た目だけ） ==== */
+  :root{
+    --forest:#1f3d2b; --forest-2:#2d5a3f; --cream:#f6f1e4; --accent:#b8562f;
+    --bg:#f3f1ea; --cardbg:#ffffff; --shadow:0 1px 2px rgba(31,61,43,.06),0 6px 18px rgba(31,61,43,.07);
+    --paper:#f3f1ea; --card:#ffffff; --surf:#eef0e8; --line:#d9ddd2; --line2:#e8eae2; --track:#e3e6dc;
+    --ink:#1c2b22; --ink-2:#47574d; --ink-3:#66756b;
+    --green:#2d6a45; --green-d:#1f4a31; --green-l:#e3efe5;
+    --hdr-bg:#1f3d2b; --inv-bg:#1f3d2b; --inv-fg:#f6f1e4; --r:18px;
+  }
+  html[data-theme="dark"]{
+    --forest:#2c5a3e; --forest-2:#3a7050; --cream:#eef0e6; --accent:#d9825c;
+    --bg:#0e1712; --cardbg:#16221b; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
+    --paper:#0e1712; --card:#16221b; --surf:#1d2b23; --line:#33443a; --line2:#26342c; --track:#26342c;
+    --ink:#e8ede9; --ink-2:#b3c0b7; --ink-3:#8c9a91;
+    --green:#5fb183; --green-d:#86cfa4; --green-l:#1c3326;
+    --hdr-bg:#173023; --inv-bg:#6bbe8e; --inv-fg:#0e1712;
+  }
+  @media (prefers-color-scheme:dark){
+    html:not([data-theme="light"]){
+      --forest:#2c5a3e; --forest-2:#3a7050; --cream:#eef0e6; --accent:#d9825c;
+      --bg:#0e1712; --cardbg:#16221b; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
+      --paper:#0e1712; --card:#16221b; --surf:#1d2b23; --line:#33443a; --line2:#26342c; --track:#26342c;
+      --ink:#e8ede9; --ink-2:#b3c0b7; --ink-3:#8c9a91;
+      --green:#5fb183; --green-d:#86cfa4; --green-l:#1c3326;
+      --hdr-bg:#173023; --inv-bg:#6bbe8e; --inv-fg:#0e1712;
+    }
+  }
+  body{background:var(--bg)}
+
+  /* 上の数字のところは深い緑のカード */
+  header{background:var(--hdr-bg);color:var(--cream);border-bottom:0;
+    margin:0 10px 16px;border-radius:0 0 24px 24px;
+    padding:calc(16px + env(safe-area-inset-top)) var(--pad) 18px;
+    box-shadow:0 8px 22px rgba(31,61,43,.22);
+    --ink:#f6f1e4; --ink-2:#dfe6d8; --ink-3:#b9c8b8; --line:rgba(246,241,228,.22); --line2:rgba(246,241,228,.16)}
+  header .brand{letter-spacing:.04em}
+  header .gear{color:var(--cream);background:rgba(246,241,228,.12);border-radius:50%;
+    width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+  .hd-figs{background:rgba(246,241,228,.08);border-radius:16px;padding:10px 14px 12px}
+  .fig-v .y{color:var(--ink-2)}
+
+  /* 見出しは線をやめて、緑の点つきの見出しに */
+  h2{border-bottom:0;padding-bottom:0;margin:24px 0 10px;font-size:1rem;color:var(--forest);
+    display:flex;align-items:center;gap:8px}
+  h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--forest-2);flex:none}
+  html[data-theme="dark"] h2{color:var(--green-d)}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]) h2{color:var(--green-d)}}
+
+  /* 白い角丸のカード */
+  .card{background:var(--cardbg);border-radius:20px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+  .card .shop-h{background:var(--cardbg)}
+  .band{background:var(--cardbg);border-radius:20px;padding:4px 16px 8px;box-shadow:var(--shadow);margin-bottom:12px}
+  .band-h{border-bottom:0;padding:14px 0 8px}
+  .band-h b{font-size:1.02rem;color:var(--forest)}
+  html[data-theme="dark"] .band-h b{color:var(--green-d)}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .band-h b{color:var(--green-d)}}
+  .band-h .n{background:var(--green-l);color:var(--green-d);border-radius:999px;padding:1px 9px;font-weight:700}
+  .band.late .band-h .n{background:var(--red-l);color:var(--red)}
+  .band-h .cv{background:var(--surf);border-radius:999px;padding:4px 11px;font-size:.78rem}
+  .band-b{padding-top:2px}
+  .task:last-child{border-bottom:0}
+  .task::before{border-radius:4px;top:9px;bottom:9px}
+  .tk-box{border-radius:50%;border-width:2px}
+  .plot{border-left:0;background:var(--cardbg);border-radius:18px;box-shadow:var(--shadow);
+    border-bottom:0;padding:2px 14px 2px;margin-bottom:10px;position:relative;overflow:hidden}
+  .plot::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:hsl(var(--h) 45% var(--cropL))}
+  .plot.hi{background:var(--surf)}
+
+  /* 押すところは丸みのある大きめのボタン */
+  .chip{border-radius:999px;padding:9px 15px;background:var(--cardbg);border-color:var(--line)}
+  .chip[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+  .save{border-radius:999px;background:var(--forest);color:var(--cream);box-shadow:0 6px 16px rgba(31,61,43,.22)}
+  .save.alt{background:var(--cardbg);color:var(--forest);border:1.5px solid var(--forest);box-shadow:none}
+  html[data-theme="dark"] .save.alt{color:var(--green-d);border-color:var(--green)}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .save.alt{color:var(--green-d);border-color:var(--green)}}
+  .mini,.quick button,.addrow,.gsmore{border-radius:999px}
+  .modes{border:0;background:var(--surf);border-radius:999px;padding:4px;gap:2px}
+  .modes button{border-right:0;border-radius:999px;padding:10px 2px}
+  .modes button[aria-pressed="true"]{background:var(--forest);color:var(--cream);box-shadow:0 2px 6px rgba(31,61,43,.25)}
+  .seg button,.gseg button{border-radius:999px}
+  .seg button[aria-pressed="true"],.gseg button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+  .unitsel{border-radius:999px}
+  .unitsel .ub[aria-pressed="true"]{background:var(--forest);color:var(--cream)}
+  .qk button{border-radius:14px}
+  .step,.sh-in,.rc-in{border-radius:14px}
+  input[type=text],input[type=number],input[type=date],input[type=month],select,textarea{border-radius:12px;background:var(--cardbg)}
+  .step input,.sh-in input,.rc-in input{background:transparent}
+  .cell{border-radius:10px}
+  .cell.today{border-color:var(--forest-2)}
+  .tspill{border-radius:999px}
+  .sheet-in{background:var(--bg);border-radius:24px 24px 0 0}
+  .nagbar,.auditbar{border-radius:14px;border-left-width:0}
+
+  /* 下のタブは白い角丸のバー。選んでいるタブは緑の丸 */
+  nav{background:var(--cardbg);border-top:0;border-radius:22px 22px 0 0;
+    box-shadow:0 -4px 20px rgba(31,61,43,.10);padding:6px 6px env(safe-area-inset-bottom)}
+  nav button{border-radius:16px;margin:2px;padding:9px 1px 10px}
+  nav button[aria-pressed="true"]{background:var(--forest);color:var(--cream)}
+  nav button[aria-pressed="true"] b{color:var(--cream)}
+  html[data-theme="dark"] nav button[aria-pressed="true"]{background:var(--forest-2)}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]) nav button[aria-pressed="true"]{background:var(--forest-2)}}
+  .toast{border-radius:999px}
+  /* ==== 野菜の色をアクセントに：ダッシュボードの丸いボタンと同じ色 ==== */
+  :root{
+    --v-tomato:#cf5a45; --v-tomato-d:#b0432f; --v-carrot:#de8c45; --v-carrot-d:#b8562f;
+    --v-corn:#e3b94f; --v-corn-ink:#3b2c08; --v-leaf:#5f8f55; --v-leaf-d:#4a7543;
+    --v-sage:#93b87a; --v-pumpkin:#c27a3e; --v-egg:#6e5788; --v-sky:#3f72a8;
+  }
+  /* 上の数字：大きい1枚と、小さい2枚。7けたでもはみ出さない大きさにする */
+  .hd-figs,.hd-figs.wrap,.hd-figs.sum{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;
+    align-items:stretch!important;flex-wrap:nowrap}
+  .hd-figs>div,.hd-figs.wrap>div,.hd-figs.sum>div{width:auto!important;flex:none!important;font-size:inherit!important;
+    margin:0!important;min-width:0;overflow:hidden;border-radius:16px;padding:9px 12px 11px!important;border-bottom:0!important;
+    display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch}
+  .hd-figs>div:first-child{grid-column:1 / -1}
+  .hd-figs .fig-l,.hd-figs.wrap .fig-l{position:static;margin:0 0 4px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hd-figs .fig-v,.hd-figs.wrap .fig-v{font-size:clamp(1.6rem,8.6vw,2.2rem)!important;letter-spacing:-.02em;white-space:nowrap;line-height:1.05}
+  .hd-figs .fig-v.sm,.hd-figs.wrap .fig-v.sm{font-size:clamp(1.02rem,5vw,1.3rem)!important;letter-spacing:-.01em}
+  .hd-figs .fig-v .y{font-size:.45em;margin-left:2px}
+  @media (min-width:560px){.hd-figs .fig-v.sm,.hd-figs.wrap .fig-v.sm{font-size:1.4rem!important}}
+  /* 上の数字の色 */
+  header .hd-figs>div:nth-child(1){background:var(--v-carrot-d)}
+  header .hd-figs>div:nth-child(2){background:var(--v-leaf-d)}
+  header .hd-figs>div:nth-child(3){background:var(--v-egg)}
+  header .hd-figs .fig-l{color:#fff;opacity:.92}
+  header .hd-figs .fig-v,header .hd-figs .fig-v .y{color:#fff}
+  /* 集計の数字は、うすい色の箱に */
+  .hd-figs.sum>div:nth-child(1){background:#fbeadd}
+  .hd-figs.sum>div:nth-child(2){background:#e7f0e2}
+  .hd-figs.sum>div:nth-child(3){background:#ece7f3}
+  html[data-theme="dark"] .hd-figs.sum>div{background:var(--surf)}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .hd-figs.sum>div{background:var(--surf)}}
+
+  /* 予定のまとまり：時期ごとに色を変える */
+  .band{border-top:5px solid var(--bc,var(--v-leaf))}
+  .band[data-band=late]{--bc:var(--v-tomato)}
+  .band[data-band=today]{--bc:var(--v-carrot)}
+  .band[data-band=week]{--bc:var(--v-corn)}
+  .band[data-band=month]{--bc:var(--v-sky)}
+  .band[data-band=later]{--bc:var(--v-egg)}
+  .band .band-h b{color:var(--ink)}
+  .band-h .n{background:var(--bc,var(--v-leaf));color:#fff}
+  .band[data-band=week] .band-h .n{color:var(--v-corn-ink)}
+  .band.late .band-h .n{background:var(--v-tomato);color:#fff}
+  .band.late .band-h b{color:var(--v-tomato-d)}
+  .task.done .tk-box{background:var(--v-leaf);border-color:var(--v-leaf)}
+
+  /* 見出しの点は順番に野菜の色 */
+  h2::before{width:10px;height:10px;background:var(--v-carrot)}
+  h2:nth-of-type(5n+2)::before{background:var(--v-leaf)}
+  h2:nth-of-type(5n+3)::before{background:var(--v-corn)}
+  h2:nth-of-type(5n+4)::before{background:var(--v-egg)}
+  h2:nth-of-type(5n+5)::before{background:var(--v-sky)}
+
+  /* 記録の切りかえ：作業・出荷・販売・直販・経費で色を分ける */
+  #m-work[aria-pressed="true"]{background:var(--v-leaf-d);color:#fff}
+  #m-ship[aria-pressed="true"]{background:var(--v-carrot-d);color:#fff}
+  #m-rec[aria-pressed="true"]{background:var(--v-tomato-d);color:#fff}
+  #m-dir[aria-pressed="true"]{background:var(--v-corn);color:var(--v-corn-ink)}
+  #m-exp[aria-pressed="true"]{background:var(--v-egg);color:#fff}
+
+  /* 保存ボタンはにんじん色 */
+  .save{background:var(--v-carrot-d);color:#fff;box-shadow:0 6px 16px rgba(184,86,47,.28)}
+  .save.alt{color:var(--v-carrot-d);border-color:var(--v-carrot-d);background:var(--cardbg)}
+  .chip[aria-pressed="true"]{background:var(--v-leaf-d);border-color:var(--v-leaf-d);color:#fff}
+  .gsrow.on .gsck{background:var(--v-leaf);border-color:var(--v-leaf);color:#fff}
+  .cell.today{border-color:var(--v-carrot)}
+  .cell.today .d{color:var(--v-carrot-d)}
+
+  /* 下のタブ：タブごとに野菜の色。選んでいるタブはその色の丸 */
+  nav button{--tc:var(--v-leaf-d);--tf:#fff}
+  nav button[data-p=p-plan]{--tc:var(--v-tomato-d)}
+  nav button[data-p=p-rec]{--tc:var(--v-carrot-d)}
+  nav button[data-p=p-plot]{--tc:var(--v-leaf-d)}
+  nav button[data-p=p-list]{--tc:var(--v-egg)}
+  nav button[data-p=p-sum]{--tc:var(--v-corn);--tf:var(--v-corn-ink)}
+  nav button b{position:relative;padding-top:9px}
+  nav button b::before{content:"";position:absolute;top:0;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--tc)}
+  nav button[aria-pressed="true"],
+  html[data-theme="dark"] nav button[aria-pressed="true"]{background:var(--tc);color:var(--tf)}
+  nav button[aria-pressed="true"] b{color:var(--tf)}
+  nav button[aria-pressed="true"] b::before{background:var(--tf)}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]) nav button[aria-pressed="true"]{background:var(--tc)}}
+  html[data-theme="dark"] .save.alt{color:var(--v-carrot);border-color:var(--v-carrot)}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .save.alt{color:var(--v-carrot);border-color:var(--v-carrot)}}
 </style>
 </head>
 <body class="no-gs">
