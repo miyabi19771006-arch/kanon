@@ -877,6 +877,10 @@
      iPhoneのホーム画面アプリでは、スクロールしない画面だけ下のタブが浮くため */
   main{min-height:calc(100vh + 2px)}
   @supports (height:100lvh){main{min-height:calc(100lvh + 2px)}}
+  /* ==== 売上の数字の色を抑える（12/14）：目立たせるのは大きい数字の1枚だけ ==== */
+  header .hd-figs>div:nth-child(2),header .hd-figs>div:nth-child(3){background:rgba(246,241,228,.10)}
+  header .hd-figs>div:nth-child(2) .fig-l,header .hd-figs>div:nth-child(3) .fig-l{color:rgba(246,241,228,.75);opacity:1}
+  .hd-figs.sum>div:nth-child(2),.hd-figs.sum>div:nth-child(3){background:var(--surf)}
 </style>
 </head>
 <body class="no-gs">
@@ -2374,7 +2378,7 @@ function renderHead(){
   }
   $('figMonthL').textContent=Number(ym.slice(5,7))+'月の売上';
   const d=new Date();
-  $('hdDate').textContent=(d.getMonth()+1)+'月'+d.getDate()+'日 '+DOW[d.getDay()];
+  $('hdDate').textContent=(d.getMonth()+1)+'月'+d.getDate()+'日 '+DOW[d.getDay()]+'曜';
   setTimeout(fitFigs,0);
 }
 
