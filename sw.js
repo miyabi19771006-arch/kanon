@@ -1,13 +1,14 @@
 /* kanon — 圏外でも開けるようにするための仕組み
    バージョンを変えると、古い保存ぶんを捨てて入れ直します。
    ※ ここが預かるのは「アプリ本体」だけです。記録は端末の中にあり、ここには入りません。 */
-const V = 'kanon-2026-12-14-4';
+const V = 'kanon-2026-12-17-1';
 const CORE = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
+  './icon-maskable-512.png',
   './apple-touch-icon.png'
 ];
 
